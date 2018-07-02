@@ -41,3 +41,5 @@ start = mach_absolute_time();
 end = mach_absolute_time();
 elapsed = end - start;
 uint64_t elapsedNanoSeconds = elapsed * sTimebaseInfo.numer / sTimebaseInfo.denom;`
+### 使用注意：
+  定时器，对象A持有定时器，定时器target持有对象，这种情况下，会导致循环引用，可以采用weak对象，或者在其他地方做释放，或者直接block调用，不用持有target
